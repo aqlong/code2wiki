@@ -30,14 +30,12 @@ vi.mock("../../core/publishers/notion.js", () => ({
 }));
 
 function installPublisherCtors(): void {
-  confluenceCtor.mockImplementation(() => ({
-    name: "confluence",
-    claim: confluenceClaim,
-  }));
-  notionCtor.mockImplementation(() => ({
-    name: "notion",
-    claim: notionClaim,
-  }));
+  confluenceCtor.mockImplementation(function () {
+    return { name: "confluence", claim: confluenceClaim };
+  });
+  notionCtor.mockImplementation(function () {
+    return { name: "notion", claim: notionClaim };
+  });
 }
 
 import { runClaim } from "./claim.js";

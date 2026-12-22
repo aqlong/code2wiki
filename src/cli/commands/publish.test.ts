@@ -45,22 +45,28 @@ vi.mock("../../core/publishers/notion.js", () => ({
 }));
 
 function installPublisherCtors(): void {
-  confluenceCtor.mockImplementation(
-    (_cfg: unknown, opts?: { dryRun?: boolean }) => ({
+  confluenceCtor.mockImplementation(function (
+    _cfg: unknown,
+    opts?: { dryRun?: boolean },
+  ) {
+    return {
       name: "confluence",
       dryRun: !!opts?.dryRun,
       preflight: confluencePreflight,
       publish: confluencePublish,
-    }),
-  );
-  notionCtor.mockImplementation(
-    (_cfg: unknown, opts?: { dryRun?: boolean }) => ({
+    };
+  });
+  notionCtor.mockImplementation(function (
+    _cfg: unknown,
+    opts?: { dryRun?: boolean },
+  ) {
+    return {
       name: "notion",
       dryRun: !!opts?.dryRun,
       preflight: notionPreflight,
       publish: notionPublish,
-    }),
-  );
+    };
+  });
 }
 
 import { runPublish } from "./publish.js";

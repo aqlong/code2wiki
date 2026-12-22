@@ -329,7 +329,7 @@ export const ConfigSchema = z.object({
       confluence: PublishTargetConfigSchema.optional(),
       notion: PublishTargetConfigSchema.optional(),
     })
-    .default({}),
+    .prefault({}),
   /** ADR-035 audit signing configuration. */
   audit: z
     .object({
@@ -341,9 +341,9 @@ export const ConfigSchema = z.object({
            *  Generate with `code2wiki audit keygen`. */
           keyPath: z.string().default(".code2wiki/audit-key.pem"),
         })
-        .default({}),
+        .prefault({}),
     })
-    .default({}),
+    .prefault({}),
 });
 
 export type Config = z.infer<typeof ConfigSchema>;

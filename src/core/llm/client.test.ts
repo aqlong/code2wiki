@@ -18,7 +18,7 @@ const { deepseekChatCreate, deepseekOpenAICtor } = vi.hoisted(() => ({
 }));
 
 vi.mock("@anthropic-ai/sdk", () => ({
-  default: vi.fn().mockImplementation((opts: { apiKey?: string }) => {
+  default: vi.fn().mockImplementation(function (opts: { apiKey?: string }) {
     anthropicCtor(opts);
     return {
       messages: { create: messagesCreate, countTokens: messagesCountTokens },
@@ -34,7 +34,7 @@ const { azureChatCreate, azureOpenAICtor } = vi.hoisted(() => ({
 
 vi.mock("openai", () => ({
   default: vi.fn().mockImplementation(
-    (opts: { apiKey?: string; baseURL?: string }) => {
+    function (opts: { apiKey?: string; baseURL?: string }) {
       deepseekOpenAICtor(opts);
       return { chat: { completions: { create: deepseekChatCreate } } };
     },
@@ -42,12 +42,12 @@ vi.mock("openai", () => ({
   AzureOpenAI: vi
     .fn()
     .mockImplementation(
-      (opts: {
+      function (opts: {
         apiKey?: string;
         endpoint?: string;
         deployment?: string;
         apiVersion?: string;
-      }) => {
+      }) {
         azureOpenAICtor(opts);
         return { chat: { completions: { create: azureChatCreate } } };
       },
